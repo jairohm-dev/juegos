@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="80%">
+      <stop offset="0%"   stop-color="#3a2a0c"/>
+      <stop offset="60%"  stop-color="#221706"/>
+      <stop offset="100%" stop-color="#0e0902"/>
+    </radialGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#ffb020"/>
+      <stop offset="100%" stop-color="#cc8800"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#c44848"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#22d3a8"/>
+      <stop offset="100%" stop-color="#16a085"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="250" r="170" fill="#ffb020" opacity="0.18" filter="url(#glow)"/>
+  <!-- letra S grande del STOP -->
+  <text x="100" y="380" font-family="Manrope, Inter, sans-serif" font-weight="800" font-size="280" fill="#ffb020" opacity="0.18">STOP!</text>
+  <!-- 3 frutas -->
+  <g transform="translate(280 200)">
+    <!-- naranja -->
+    <circle cx="0" cy="60" r="60" fill="url(#orange)"/>
+    <path d="M-15 -2 q15 -28 30 0" stroke="#3a2a0c" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-22" cy="40" rx="14" ry="8" fill="#fff" opacity="0.22"/>
+  </g>
+  <g transform="translate(420 180)">
+    <!-- fresa -->
+    <path d="M0 -8 Q40 -10 35 30 Q20 90 0 95 Q-20 90 -35 30 Q-40 -10 0 -8 Z" fill="url(#red)"/>
+    <g fill="#fff" opacity="0.7">
+      <circle cx="-12" cy="20" r="2.5"/>
+      <circle cx="12" cy="25" r="2.5"/>
+      <circle cx="0" cy="40" r="2.5"/>
+      <circle cx="-18" cy="50" r="2.5"/>
+      <circle cx="14" cy="55" r="2.5"/>
+      <circle cx="-2" cy="65" r="2.5"/>
+    </g>
+    <path d="M-15 -10 L-5 -25 L5 -10 L15 -28 L20 -8" stroke="#22d3a8" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(560 220)">
+    <!-- manzana verde -->
+    <path d="M0 -10 Q-50 -10 -50 40 Q-50 95 0 95 Q50 95 50 40 Q50 -10 0 -10 Z" fill="url(#green)"/>
+    <path d="M-2 -10 Q-5 -25 5 -28" stroke="#3a2a0c" stroke-width="5" fill="none"/>
+    <ellipse cx="20" cy="-20" rx="15" ry="6" fill="#22d3a8" transform="rotate(35 20 -20)" opacity="0.8"/>
+  </g>
+</svg>

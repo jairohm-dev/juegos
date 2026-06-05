@@ -1,0 +1,72 @@
+# ============================================================================
+# Política: el repo es un artefacto deployable, no el código fuente.
+#   frontend/  → solo dist/
+#   backend/   → solo bin/, migrations/, .env.example
+# Todo lo demás (src, configs, lockfiles, deps) se ignora.
+# ============================================================================
+
+# --- Frontend: solo dist/ ---
+# Ignoramos TODO bajo frontend/ y reincluimos exclusivamente la carpeta dist.
+frontend/*
+!frontend/dist/
+!frontend/dist/**
+
+# --- Backend: solo bin/, migrations/ y .env.example ---
+backend/*
+!backend/bin/
+!backend/bin/**
+!backend/migrations/
+!backend/migrations/**
+!backend/.env.example
+
+# ============================================================================
+# Secretos (defensa explícita — fuera por las dudas)
+# ============================================================================
+.env
+.env.*
+!.env.example
+
+# ============================================================================
+# Dependencias / caches
+# ============================================================================
+node_modules/
+**/node_modules/
+*.log
+*.pid
+
+# ============================================================================
+# Runtime / data local
+# ============================================================================
+network/postgres/data/
+network/nginx/tls/*.pem
+network/nginx/tls/*.key
+
+# ============================================================================
+# OS / editores
+# ============================================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.claude/
+
+# ============================================================================
+# IMPLICACIONES — leer si vas a tocar el flujo:
+#
+#  - Como NO hay fuente Go ni fuente del frontend en el repo, el Dockerfile
+#    sólo puede correr en modo PREBUILT=1 (usa frontend/dist/ + backend/bin/*).
+#    PREBUILT=0 (compilar adentro) NO funciona en un git clone limpio.
+#
+#  - Antes de cada `git push` que cambia código, regenera los artefactos:
+#      (cd frontend && pnpm install --frozen-lockfile && pnpm build)
+#      (cd backend && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+#          go build -trimpath -ldflags="-s -w" -o bin/server  ./cmd/server  && \
+#          go build -trimpath -ldflags="-s -w" -o bin/migrate ./cmd/migrate && \
+#          go build -trimpath -ldflags="-s -w" -o bin/seed    ./cmd/seed)
+#    y commiteá frontend/dist/ y backend/bin/.
+#
+#  - Si más adelante querés versionar también el código fuente (para que
+#    el VPS pueda compilar sin prebuilt), borrá las dos reglas
+#    `frontend/*` y `backend/*` de este archivo.
+# ============================================================================

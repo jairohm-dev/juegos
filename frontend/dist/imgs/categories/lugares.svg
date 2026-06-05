@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#241540"/>
+      <stop offset="100%" stop-color="#120a22"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#845ef7"/>
+      <stop offset="100%" stop-color="#3d2b6e"/>
+    </linearGradient>
+    <linearGradient id="mountain2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#5b3edb"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <!-- luna -->
+  <circle cx="500" cy="100" r="48" fill="#f0e6ff" opacity="0.85"/>
+  <circle cx="490" cy="90" r="46" fill="url(#bg)"/>
+  <!-- estrellas -->
+  <g fill="#fff" opacity="0.7">
+    <circle cx="80" cy="60" r="1.6"/>
+    <circle cx="160" cy="40" r="2"/>
+    <circle cx="240" cy="70" r="1.4"/>
+    <circle cx="340" cy="45" r="1.8"/>
+    <circle cx="100" cy="130" r="1.4"/>
+    <circle cx="380" cy="120" r="1.6"/>
+    <circle cx="60" cy="180" r="1.4"/>
+  </g>
+  <!-- montañas -->
+  <polygon points="0,400 0,260 130,160 220,240 320,140 420,250 520,180 600,260 600,400" fill="url(#mountain2)" opacity="0.7"/>
+  <polygon points="0,400 0,310 100,230 200,290 320,210 440,300 540,250 600,310 600,400" fill="url(#mountain)"/>
+  <!-- pin / marcador -->
+  <g transform="translate(300 220)">
+    <circle cx="0" cy="0" r="18" fill="#fff"/>
+    <circle cx="0" cy="0" r="9" fill="#845ef7"/>
+    <path d="M-12 12 L0 40 L12 12 Z" fill="#fff"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+name: juego-impostor-dev
+
+# Modo desarrollo: SOLO Postgres en Docker.
+# El backend (Go) y el frontend (Vite) corren en tu host directamente.
+# El puerto 5432 SÍ se publica en localhost para que puedas:
+#   - Conectarte desde la extensión de PostgreSQL en VS Code.
+#   - Que el binario de Go local hable con la DB.
+
+volumes:
+  pgdata_dev:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: impostor-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER:-impostor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-impostor_dev_pass}
+      POSTGRES_DB:       ${POSTGRES_DB:-impostor}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+      - ../network/postgres/init.sql:/docker-entrypoint-initdb.d/00_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30

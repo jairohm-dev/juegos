@@ -1,0 +1,40 @@
+# Lo que NO entra al build context del Docker.
+# IMPORTANTE: frontend/dist y backend/bin SÍ entran (los consume el Dockerfile
+# en modo PREBUILT=1). Por eso NO los ignoramos aquí.
+
+.git
+.gitignore
+.idea
+.vscode
+.claude
+.github
+
+# Deps — siempre se reinstalan
+**/node_modules
+**/.vite
+
+# Secretos
+.env
+.env.*
+backend/.env
+backend/.env.*
+
+# Local junk
+**/.DS_Store
+*.log
+*.pid
+
+# Runtime / data
+backend/uploads
+network/postgres/data
+network/nginx/tls
+
+# No necesitamos tests dentro del build context
+backend/**/*_test.go
+backend/tests
+frontend/*.tsbuildinfo
+
+# Docs y scripts no relevantes al runtime de la imagen
+docs
+README.md
+impostor.sh

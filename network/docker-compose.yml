@@ -1,0 +1,123 @@
+name: juego-impostor
+
+# ============================================================================
+# Topología (modo full-Docker):
+#
+#   Internet → [PUBLIC_PORT] → Go (puerto único)
+#                                ├── /          → frontend dist (servido por Go)
+#                                ├── /api/*     → handlers REST/Go
+#                                └── /api/v1/ws → WebSocket (Gorilla)
+#                                    │
+#                                    ├── Postgres  (interno, no expuesto)
+#                                    └── Redis     (interno, no expuesto)
+#
+# El binario de Go sirve todo. Postgres y Redis viven exclusivamente en la red
+# interna de Docker. SÓLO Go publica un puerto al host.
+# ============================================================================
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:
+
+services:
+  # ----- DATA LAYER (sin puertos publicados) -----
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER:-impostor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-strong-password}
+      POSTGRES_DB:       ${POSTGRES_DB:-impostor}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../network/postgres/init.sql:/docker-entrypoint-initdb.d/00_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:-}"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+
+  # ----- JOBS one-shot -----
+  migrate:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        # PREBUILT=1 → usa artefactos del repo (frontend/dist, backend/bin/*).
+        # PREBUILT=0 → compila todo dentro del Dockerfile.
+        # up.sh lo setea automáticamente según lo que encuentre en el repo.
+        PREBUILT: ${PREBUILT:-1}
+    image: juego-impostor:latest
+    entrypoint: ["/app/migrate", "/app/migrations"]
+    env_file: ../backend/.env
+    # CRÍTICO: anula POSTGRES_HOST del .env (que en modo dev es "localhost")
+    # con el nombre del servicio Docker.
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_ADDR:    redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [internal]
+    restart: "no"
+
+  seed:
+    image: juego-impostor:latest
+    entrypoint: ["/app/seed"]
+    env_file: ../backend/.env
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_ADDR:    redis:6379
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [internal]
+    restart: "no"
+
+  # ----- BACKEND (único servicio expuesto al host) -----
+  # IMPORTANTE: declara `build:` igual que `migrate`. Sin esto,
+  # `docker compose build backend` no rebuildea (no sabe cómo) y se queda con
+  # la imagen vieja → cambios de código no se ven hasta el siguiente `up` desde cero.
+  backend:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        PREBUILT: ${PREBUILT:-1}
+    image: juego-impostor:latest
+    restart: unless-stopped
+    env_file: ../backend/.env
+    environment:
+      POSTGRES_HOST:     postgres
+      REDIS_ADDR:        redis:6379
+      FRONTEND_DIST_DIR: /app/frontend-dist
+      HTTP_PORT:         "8080"
+    volumes:
+      - uploads:/var/lib/impostor/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - "${PUBLIC_PORT:-8080}:8080"
+    networks: [internal]
