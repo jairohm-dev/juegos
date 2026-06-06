@@ -58,14 +58,11 @@ services:
 
   # ----- JOBS one-shot -----
   migrate:
-    build:
-      context: ..
-      dockerfile: Dockerfile
-      args:
-        # PREBUILT=1 → usa artefactos del repo (frontend/dist, backend/bin/*).
-        # PREBUILT=0 → compila todo dentro del Dockerfile.
-        # up.sh lo setea automáticamente según lo que encuentre en el repo.
-        PREBUILT: ${PREBUILT:-1}
+    # No declara build: a propósito. Usa la imagen que construyó el servicio
+    # `backend`. Si declarábamos `build:` aquí también, compose lanzaba 2
+    # targets en paralelo sobre el MISMO Dockerfile y BuildKit a veces se
+    # confundía al resolver los stages `fe-${PREBUILT}` (lo trataba como
+    # imagen pública → "pull access denied").
     image: juego-impostor:latest
     entrypoint: ["/app/migrate", "/app/migrations"]
     env_file: ../backend/.env

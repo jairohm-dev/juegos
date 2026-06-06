@@ -1,49 +1,38 @@
 # ============================================================================
-# Política: el repo es un artefacto deployable, no el código fuente.
-#   frontend/  → solo dist/
-#   backend/   → solo bin/, migrations/, .env.example
-# Todo lo demás (src, configs, lockfiles, deps) se ignora.
+# Política: el repo lleva código fuente (lo que Docker necesita para compilar).
+# Solo ignoramos lo que NO se debe subir: secretos, dependencias regenerables,
+# caches de build, datos runtime, basura de OS/editor.
 # ============================================================================
 
-# --- Frontend: solo dist/ ---
-# Ignoramos TODO bajo frontend/ y reincluimos exclusivamente la carpeta dist.
-frontend/*
-!frontend/dist/
-!frontend/dist/**
-
-# --- Backend: solo bin/, migrations/ y .env.example ---
-backend/*
-!backend/bin/
-!backend/bin/**
-!backend/migrations/
-!backend/migrations/**
-!backend/.env.example
-
-# ============================================================================
-# Secretos (defensa explícita — fuera por las dudas)
-# ============================================================================
+# --- Secretos ---
 .env
 .env.*
 !.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
 
-# ============================================================================
-# Dependencias / caches
-# ============================================================================
+# --- Dependencias (se reinstalan con pnpm install / go mod download) ---
 node_modules/
 **/node_modules/
+# Go vendor — descomenta si decidís versionar las deps de Go
+# vendor/
+
+# --- Caches de build y artefactos temporales ---
+frontend/.vite/
+frontend/*.tsbuildinfo
+backend/*.test
+backend/*.out
 *.log
 *.pid
 
-# ============================================================================
-# Runtime / data local
-# ============================================================================
+# --- Runtime / datos locales ---
+backend/uploads/
 network/postgres/data/
 network/nginx/tls/*.pem
 network/nginx/tls/*.key
 
-# ============================================================================
-# OS / editores
-# ============================================================================
+# --- OS / editores ---
 .DS_Store
 Thumbs.db
 .idea/
@@ -52,21 +41,9 @@ Thumbs.db
 .claude/
 
 # ============================================================================
-# IMPLICACIONES — leer si vas a tocar el flujo:
-#
-#  - Como NO hay fuente Go ni fuente del frontend en el repo, el Dockerfile
-#    sólo puede correr en modo PREBUILT=1 (usa frontend/dist/ + backend/bin/*).
-#    PREBUILT=0 (compilar adentro) NO funciona en un git clone limpio.
-#
-#  - Antes de cada `git push` que cambia código, regenera los artefactos:
-#      (cd frontend && pnpm install --frozen-lockfile && pnpm build)
-#      (cd backend && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
-#          go build -trimpath -ldflags="-s -w" -o bin/server  ./cmd/server  && \
-#          go build -trimpath -ldflags="-s -w" -o bin/migrate ./cmd/migrate && \
-#          go build -trimpath -ldflags="-s -w" -o bin/seed    ./cmd/seed)
-#    y commiteá frontend/dist/ y backend/bin/.
-#
-#  - Si más adelante querés versionar también el código fuente (para que
-#    el VPS pueda compilar sin prebuilt), borrá las dos reglas
-#    `frontend/*` y `backend/*` de este archivo.
+# Artefactos compilados (frontend/dist, backend/bin):
+# NO se ignoran a propósito. Si los commiteás, up.sh autodetecta PREBUILT=1
+# y el VPS no necesita compilar nada (deploy en segundos).
+# Si NO los commiteás, up.sh va a PREBUILT=0 y compila desde el fuente que
+# sí está en el repo. Cualquiera de los dos caminos funciona.
 # ============================================================================

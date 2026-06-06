@@ -69,13 +69,15 @@ RUN go build -trimpath -ldflags="-s -w" -o /be/server  ./cmd/server  && \
     go build -trimpath -ldflags="-s -w" -o /be/seed    ./cmd/seed
 
 # ---------- Selección de stage según PREBUILT ----------
-# El ARG PREBUILT global (declarado arriba) resuelve a fe-1/fe-0 y be-1/be-0.
+# El ARG global resuelve `fe-${PREBUILT}` → fe-0/fe-1 en tiempo de parseo.
+# Funciona porque compose ahora declara `build:` SÓLO en `backend` (no en
+# migrate) → un único target → sin la condición de carrera de buildkit que
+# antes confundía esta resolución.
 FROM fe-${PREBUILT} AS fe-final
 FROM be-${PREBUILT} AS be-final
 
 # ---------- Runtime ----------
-# distroless/static-debian12 ya trae ca-certificates y tzdata — no necesitamos
-# copiarlos desde otro stage.
+# distroless/static-debian12 ya trae ca-certificates y tzdata.
 FROM gcr.io/distroless/static-debian12:nonroot AS runtime
 WORKDIR /app
 COPY --from=be-final /be/server   /app/server

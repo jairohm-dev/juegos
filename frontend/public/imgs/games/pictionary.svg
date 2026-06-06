@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="80%">
+      <stop offset="0%"   stop-color="#3a1717"/>
+      <stop offset="60%"  stop-color="#1f0c0c"/>
+      <stop offset="100%" stop-color="#0f0606"/>
+    </radialGradient>
+    <linearGradient id="pencil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#cca800"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="250" r="180" fill="#ff6b6b" opacity="0.20" filter="url(#glow)"/>
+  <!-- garabato/squiggle de fondo -->
+  <path d="M120 380 Q200 280 280 350 T440 320 T600 280 T720 220"
+        stroke="#ff6b6b" stroke-width="6" fill="none" opacity="0.45" stroke-linecap="round"/>
+  <path d="M120 410 Q260 350 320 410 T520 380 T720 330"
+        stroke="#ff6b6b" stroke-width="3" fill="none" opacity="0.3" stroke-linecap="round"/>
+  <!-- lápiz grande diagonal -->
+  <g transform="translate(400 230) rotate(-35)">
+    <!-- punta -->
+    <polygon points="-280,-12 -280,12 -300,0" fill="#3a1c0a"/>
+    <polygon points="-280,-10 -280,10 -260,8 -255,-8" fill="#ffe2b8"/>
+    <!-- cuerpo amarillo -->
+    <rect x="-260" y="-22" width="430" height="44" rx="6" fill="url(#pencil)"/>
+    <rect x="-260" y="-22" width="430" height="6" fill="#000" opacity="0.15"/>
+    <rect x="-260" y="16" width="430" height="6" fill="#000" opacity="0.15"/>
+    <!-- borrador -->
+    <rect x="160" y="-22" width="40" height="44" fill="#9aa0a6"/>
+    <rect x="200" y="-22" width="32" height="44" rx="8" fill="#ff6b6b"/>
+  </g>
+</svg>

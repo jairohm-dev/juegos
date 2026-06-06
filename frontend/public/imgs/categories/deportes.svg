@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#1a2440"/>
+      <stop offset="100%" stop-color="#0a1124"/>
+    </linearGradient>
+    <linearGradient id="ball" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#fff"/>
+      <stop offset="100%" stop-color="#a0a0b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <!-- líneas de cancha -->
+  <g stroke="#3b9eff" stroke-width="3" fill="none" opacity="0.4">
+    <rect x="60" y="60" width="480" height="280" rx="6"/>
+    <line x1="300" y1="60" x2="300" y2="340"/>
+    <circle cx="300" cy="200" r="65"/>
+    <circle cx="300" cy="200" r="4" fill="#3b9eff"/>
+  </g>
+  <!-- pelota de fútbol -->
+  <g transform="translate(300 200)">
+    <circle cx="0" cy="0" r="78" fill="url(#ball)"/>
+    <!-- pentágonos negros -->
+    <polygon points="0,-40 24,-22 16,8 -16,8 -24,-22" fill="#1a2440"/>
+    <polygon points="50,-10 60,18 38,38 18,18 30,-8" fill="#1a2440" opacity="0.8"/>
+    <polygon points="-50,-10 -30,-8 -18,18 -38,38 -60,18" fill="#1a2440" opacity="0.8"/>
+  </g>
+</svg>

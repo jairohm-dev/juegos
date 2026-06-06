@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="80%">
+      <stop offset="0%"   stop-color="#1a4f3e"/>
+      <stop offset="60%"  stop-color="#0d2a22"/>
+      <stop offset="100%" stop-color="#06140f"/>
+    </radialGradient>
+    <linearGradient id="ghost" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#3dffc6"/>
+      <stop offset="55%" stop-color="#22d3a8"/>
+      <stop offset="100%" stop-color="#0f7a5c"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#22d3a8" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#22d3a8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#22d3a8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- partículas / estrellas -->
+  <g opacity="0.55">
+    <circle cx="120" cy="80"  r="1.6" fill="#7af0d0"/>
+    <circle cx="700" cy="120" r="2.2" fill="#7af0d0"/>
+    <circle cx="640" cy="380" r="1.8" fill="#7af0d0"/>
+    <circle cx="80"  cy="420" r="2.4" fill="#7af0d0"/>
+    <circle cx="380" cy="60"  r="1.4" fill="#7af0d0"/>
+    <circle cx="200" cy="290" r="1.4" fill="#7af0d0"/>
+    <circle cx="540" cy="60"  r="1.2" fill="#7af0d0"/>
+    <circle cx="280" cy="430" r="1.8" fill="#7af0d0"/>
+    <circle cx="730" cy="220" r="1.6" fill="#7af0d0"/>
+  </g>
+
+  <!-- AURA radial difusa -->
+  <circle cx="400" cy="270" r="240" fill="url(#aura)"/>
+
+  <!-- halo interior con blur -->
+  <ellipse cx="400" cy="280" rx="170" ry="200" fill="#22d3a8" opacity="0.18" filter="url(#blur)"/>
+
+  <!-- Cuerpo del fantasma — más alargado y proporcionado.
+       cabeza ~ 35% / cuerpo ~ 65%. Sombra debajo. -->
+  <g transform="translate(400 285)">
+    <!-- sombra elíptica bajo el cuerpo -->
+    <ellipse cx="0" cy="170" rx="92" ry="14" fill="#000" opacity="0.45" filter="url(#glow)"/>
+
+    <!-- cuerpo principal: cabeza redonda más pequeña + tronco vertical -->
+    <path d="M-85 -40
+             a85 85 0 0 1 170 0
+             L85 150
+             L65 130 L42 158 L18 134 L-6 158 L-30 134 L-54 158 L-78 134 L-85 150 Z"
+          fill="url(#ghost)"/>
+
+    <!-- contorno luminoso superior -->
+    <path d="M-78 -38 a78 78 0 0 1 156 0"
+          fill="none" stroke="#a6f5d6" stroke-width="2.2" opacity="0.6"/>
+
+    <!-- mejillas brillantes -->
+    <ellipse cx="-50" cy="20" rx="15" ry="8" fill="#3dffc6" opacity="0.35"/>
+    <ellipse cx="50"  cy="20" rx="15" ry="8" fill="#3dffc6" opacity="0.35"/>
+
+    <!-- ojos — proporcionados al tamaño -->
+    <ellipse cx="-26" cy="-12" rx="11" ry="18" fill="#06140f"/>
+    <ellipse cx="26"  cy="-12" rx="11" ry="18" fill="#06140f"/>
+    <ellipse cx="-23" cy="-20" rx="4" ry="6" fill="#fff"/>
+    <ellipse cx="29"  cy="-20" rx="4" ry="6" fill="#fff"/>
+
+    <!-- boca chica -->
+    <ellipse cx="0" cy="22" rx="14" ry="9" fill="#06140f"/>
+    <ellipse cx="0" cy="20" rx="6"  ry="3" fill="#1a4f3e"/>
+  </g>
+
+  <!-- glow extra alrededor solo del contorno (sutil) -->
+  <g opacity="0.4" filter="url(#blur)">
+    <ellipse cx="400" cy="240" rx="100" ry="80" fill="#22d3a8"/>
+  </g>
+</svg>
